@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpeedyTV - Movie Search Engine</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- La Login  -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-container">
+      <h1 class="auth-logo">🎬 SPEEDYTV</h1>
+      
+      <!-- La Login Form -->
+      <div id="login-form" class="auth-form">
+        <h2>Welcome Back</h2>
+        <input type="email" id="login-email" placeholder="Email" required>
+        <input type="password" id="login-password" placeholder="Password" required>
+        <button onclick="handleLogin()">Sign In</button>
+        <p class="auth-switch">
+          Don't have an account? 
+          <span onclick="switchToRegister()">Sign Up</span>
+        </p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" class="auth-form hidden">
+        <h2>Create Account</h2>
+        <input type="text" id="register-name" placeholder="Full Name" required>
+        <input type="email" id="register-email" placeholder="Email" required>
+        <input type="password" id="register-password" placeholder="Password" required>
+        <button onclick="handleRegister()">Sign Up</button>
+        <p class="auth-switch">
+          Already have an account? 
+          <span onclick="switchToLogin()">Sign In</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div id="main-app" class="main-app hidden">
+    
+    <!-- Top @ Nav -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <h1 class="logo">SPEEDYTV.COM</h1>
+      </div>
+      <div class="nav-center">
+        <div class="search-bar">
+          <!-- had to use copy lens pele -->
+          <input 
+            type="text" 
+            id="search-input" 
+            
+            placeholder="🔍 Search for Movies, TV Series, Celebrities & more"
+            onkeyup="handleSearchInput(event)"
+          >
+          
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-btn">Login</button>
+        <button class="nav-btn">Register</button>
+        <button class="logout-btn" onclick="handleLogout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Superman -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="yellow">ADEY'S FIRST</span> ONLINE<br>
+           MOVIE STREAMING<br>
+          SEARCH ENGINE
+        </h1>
+        <div class="hero-text">
+          <p>SpeedyTV is brought to you by <b>adeybanks</b>, it is an online streaming movie search engine with filters to find the best movies for you. Use our website to watch movies online through services such as through Netflix catalog, its easy ...</p>
+          <p>Sort and filter streaming movies based on release year, IMDB and Rotten Tomatoes ratings, and Age/MPAA ratings. Then click on the movie to get more details and a direct link to view the movie online.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterss -->
+    <div class="filters-section">
+      <select id="streaming-filter">
+        <option value="">Streaming Service</option>
+        <option value="netflix">Netflix</option>
+        <option value="prime">Amazon Prime</option>
+        <option value="hulu">Hulu</option>
+        <option value="disney">Disney+</option>
+      </select>
+
+      <select id="type-filter" onchange="applyFilters()">
+        <option value="">Type</option>
+        <option value="movie">Movie</option>
+        <option value="series">Series</option>
+        <option value="episode">Episode</option>
+      </select>
+
+      <select id="genre-filter" onchange="applyFilters()">
+        <option value="">Genre</option>
+        <option value="action">Action</option>
+        <option value="comedy">Comedy</option>
+        <option value="drama">Drama</option>
+        <option value="horror">Horror</option>
+        <option value="sci-fi">Sci-Fi</option>
+        <option value="thriller">Thriller</option>
+      </select>
+
+      <select id="rating-filter" onchange="applyFilters()">
+        <option value="">Critic Rating</option>
+        <option value="9">9+ Excellent</option>
+        <option value="8">8+ Very Good</option>
+        <option value="7">7+ Good</option>
+        <option value="6">6+ Decent</option>
+      </select>
+
+      <select id="age-filter" onchange="applyFilters()">
+        <option value="">Age Rating</option>
+        <option value="G">G - General</option>
+        <option value="PG">PG</option>
+        <option value="PG-13">PG-13</option>
+        <option value="R">R - Restricted</option>
+      </select>
+
+      <select id="year-filter" onchange="applyFilters()">
+        <option value="">Year</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+        <option value="2019">2019</option>
+        <option value="2018">2018</option>
+        <option value="2017">2017</option>
+        <option value="2017">2016</option>
+      </select>
+
+      <button class="apply-btn" onclick="applyFilters()">Apply</button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Loading movies...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="error-message" class="error-message hidden"></div>
+
+    <!-- Movies Grid -->
+    <div id="movies-grid" class="movies-grid">
+    </div>
+
+    <!-- Movie Detail Modal -->
+    <div id="movie-modal" class="modal hidden" onclick="closeModal(event)">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modal-body">
+          <!-- Movie details -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
